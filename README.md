@@ -1,100 +1,50 @@
-# Stock Price Prediction (SARIMAX)
+# 📈 Yahoo Stock Price Forecasting (SARIMAX + Streamlit)
 
-This repository contains the code for a stock price prediction application using the SARIMAX time series forecasting model.
+An interactive Streamlit app that forecasts Yahoo's closing stock price with a SARIMAX time-series model. Pick a date, and the app trains on the history before it, forecasts the next days with walk-forward validation, plots the result and reports the RMSE.
 
-## Overview
+## ✨ What it does
 
-This project aims to predict future stock prices based on historical data using the SARIMAX model. It allows a user to select a date within the dataset's range and make predictions for a specified forecasting horizon.
+- **Pick any date** in the dataset as the split point between history and future.
+- **Walk-forward forecasting:** a SARIMAX(1,1,1)(1,1,1,12) model is refit on a rolling 120-day window and predicts one step at a time over a 5-day horizon.
+- **Evaluation:** RMSE between the forecast and the real closing prices.
+- **Plot:** train, test and predicted prices on one chart.
 
-## Technologies Used
+## 🛠️ Tech stack
 
-*   **Python:** The core programming language.
-*   **Pandas:** For data manipulation and analysis.
-*   **Statsmodels:** For time series modeling (SARIMAX).
-*   **Scikit-learn (sklearn):** For evaluation metrics.
-*   **Streamlit:** For building the interactive web application.
-*   **Matplotlib:** For plotting results.
+Python · pandas · NumPy · statsmodels (SARIMAX) · scikit-learn · Matplotlib · Streamlit
 
-## Dataset
+## 📁 Project structure
 
-The data used for this project comes from the file `yahoo_stock.csv`. It's expected to have a 'Date' column as the index and a 'Close' column containing the closing stock prices.
+```
+├── app.py                 # Streamlit app: data loading, walk-forward SARIMAX, plot, RMSE
+├── yahoo_stock.csv        # Daily Yahoo stock prices (Date, Close, ...)
+├── sarimax_model.pkl      # A trained SARIMAX model
+├── requirements.txt       # Python dependencies
+└── Time Series Forecasting with Yahoo Stock Price.pptx   # Project presentation
+```
 
-## Project Structure
+## 🚀 Run it locally
 
-The project directory `project_for_github/` contains the following files:project_for_github/
+```bash
+git clone https://github.com/EmadAliEmad/Yahoo_Stock_Price_Prediction_with_deployment.git
+cd Yahoo_Stock_Price_Prediction_with_deployment
 
+python -m venv env
+# Windows: .\env\Scripts\activate
+# Linux/macOS: source env/bin/activate
 
-## Project Structure
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-The project directory `project_for_github/` contains the following files:project_for_github/
+Then open the local URL Streamlit prints, choose a date and read the forecast.
 
-project_for_github/
-├── .gitignore # Specifies intentionally untracked files that Git should ignore. 
+## 🔧 Tuning
 
-├── app.py # Main Streamlit application code. 
+- `order` and `seasonal_order` in `app.py` set the SARIMAX parameters.
+- `training_window` (120) sets how many past days each refit sees.
+- `HORIZON` (5) sets how many days ahead to forecast.
 
-├── requirements.txt # Lists Python package dependencies. 
+## 👤 Author
 
-├── sarimax_model.pkl # Trained SARIMAX model (if needed). 
-
-├── yahoo_stock.csv # Stock price data. 
-
-└── README.md # Project overview. 
-
-
-
-
-## How to Run the Application
-
-1.  **Clone the repository:**
-
-    ```bash
-    git clone https://github.com/your_username/your_repository_name.git
-    ```
-    Replace `your_username` and `your_repository_name` with your actual GitHub username and repository name.
-
-2.  **Navigate to the project directory:**
-    ```bash
-    cd project_for_github
-    ```
-
-3.  **Create a virtual environment and install dependencies:**
-
-    * Create the virtual environment
-        ```bash
-         python -m venv env
-         ```
-    * Activate the virtual environment
-      *  Windows:
-          ```bash
-           .\env\Scripts\activate
-           ```
-      *  Linux/macOS:
-          ```bash
-          source env/bin/activate
-          ```
-    * Install required packages:
-        ```bash
-        pip install -r requirements.txt
-        ```
-
-4.  **Run the Streamlit application:**
-
-    ```bash
-    streamlit run app.py
-    ```
-
-5.  Open the URL provided by Streamlit in your browser.
-
-## Usage
-
-1.  On the web interface, select a date from the dropdown menu. This date must be present in the provided dataset
-2.  The application will display a stock price chart, showing the train, test data, and the predicted stock prices. It will also show the RMSE for that prediction.
-
-## Notes
-*   The SARIMAX model's parameters are set in the code and might need to be adjusted for different datasets or to improve accuracy.
-* The window training size is set to 120, you can change this value in the code to better fit your application.
-
-## Contact
-
-If you have any questions or suggestions, please reach out to me at emadaliemad375@gmail.com
+**Emad Ali Emad**, AI & data engineer · [Portfolio](https://emadaliemad.github.io/EmadAliEmad/) · [LinkedIn](https://www.linkedin.com/in/emad-ali-emad-886647199/) · [GitHub](https://github.com/EmadAliEmad)
